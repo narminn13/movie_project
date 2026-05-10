@@ -20,7 +20,6 @@ def movie_list(request):
     })
 
 
-# 🎬 READ + ⭐ REVIEW CREATE
 def movie_detail(request, id):
     movie = get_object_or_404(Movie, id=id)
     reviews = movie.review_set.all()
@@ -46,7 +45,6 @@ def movie_detail(request, id):
 
 
 
-# ✏️ UPDATE - review edit
 def edit_review(request, id):
     review = get_object_or_404(Review, id=id)
 
@@ -59,7 +57,6 @@ def edit_review(request, id):
     return render(request, 'edit_review.html', {'form': form})
 
 
-# 🗑 DELETE - review sil
 def delete_review(request, id):
     review = get_object_or_404(Review, id=id)
     movie_id = review.movie.id
