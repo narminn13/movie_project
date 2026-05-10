@@ -9,14 +9,14 @@
 
 <a href="/">⬅ Back</a>
 
-<h1>🎬 {{ movie.title }}</h1>
+<h1> {{ movie.title }}</h1>
 
 <p>{{ movie.description }}</p>
 <p><b>Year:</b> {{ movie.release_year }}</p>
 
 <hr>
 
-<h2>⭐ Reviews</h2>
+<h2> Reviews</h2>
 
 {% for review in reviews %}
     <div class="review-box">
@@ -33,7 +33,7 @@
 
 <hr>
 
-<h2>➕ Add Review</h2>
+<h2> Add Review</h2>
 
 <form method="POST">
     {% csrf_token %}
