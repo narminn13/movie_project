@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+    <link rel="stylesheet" href="{% static 'movie_app/style.css' %}">
+</head>
+<body>
+
+<a href="/">⬅ Back</a>
+
+<h1>🎬 {{ movie.title }}</h1>
+
+<p>{{ movie.description }}</p>
+<p><b>Year:</b> {{ movie.release_year }}</p>
+
+<hr>
+
+<h2>⭐ Reviews</h2>
+
+{% for review in reviews %}
+    <div class="review-box">
+        <b>{{ review.reviewer_name }}</b>
+        <p>Rating: {{ review.rating }}/10</p>
+        <p>{{ review.comment }}</p>
+
+        <a href="/reviews/{{ review.id }}/edit/">Edit</a>
+        <a href="/reviews/{{ review.id }}/delete/">Delete</a>
+    </div>
+{% empty %}
+    <p>No reviews yet.</p>
+{% endfor %}
+
+<hr>
+
+<h2>➕ Add Review</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Review</button>
+</form>
+
+</body>
+</html>

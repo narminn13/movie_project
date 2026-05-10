@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Review</title>
+    <link rel="stylesheet" href="{% static 'movie_app/style.css' %}">
+</head>
+<body>
+
+<h1> Delete this review?</h1>
+
+<p><b>{{ review.reviewer_name }}</b></p>
+<p>{{ review.comment }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+</form>
+
+<a href="/">Cancel</a>
+
+</body>
+</html>

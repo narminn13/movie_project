@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies</title>
+    <link rel="stylesheet" href="{% static 'movie_app/style.css' %}">
+</head>
+<body>
+
+<h1>My Movie</h1>
+
+<div class="filter-box">
+
+    <a href="/">All Movies</a>
+
+    {% for genre in genres %}
+        <a href="/?genre={{ genre.id }}">
+            {{ genre.name }}
+        </a>
+    {% endfor %}
+
+    <br><br>
+
+    <a href="/admin/">Admin Panel</a>
+
+</div>
+
+<hr>
+
+{% for movie in movies %}
+    <div class="card">
+
+        <h2>{{ movie.title }}</h2>
+
+        <p><b>Genre:</b> {{ movie.genre.name }}</p>
+
+        <p>{{ movie.description|truncatewords:20 }}</p>
+
+        <p><b>Year:</b> {{ movie.release_year }}</p>
+
+        <a href="/movies/{{ movie.id }}/">
+            View Details
+        </a>
+
+    </div>
+
+{% empty %}
+
+    <p style="text-align:center;">
+        No movies found.
+    </p>
+
+{% endfor %}
+
+</body>
+</html>
